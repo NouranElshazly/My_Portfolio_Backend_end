@@ -17,7 +17,7 @@ class ProjectListView(generics.ListAPIView):
     ordering_fields = ['order', 'created_at']
 
     def get_queryset(self):
-        return Project.objects.prefetch_related('technologies').all()
+        return Project.objects.prefetch_related('technologies', 'images').all()
 
 
 class ProjectDetailView(generics.RetrieveAPIView):

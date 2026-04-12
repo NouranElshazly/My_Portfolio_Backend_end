@@ -26,7 +26,7 @@ class Project(models.Model):
     description = models.TextField()
     short_description = models.CharField(max_length=300)
     technologies = models.ManyToManyField(Technology, related_name='projects')
-    thumbnail = models.ImageField(upload_to='projects/thumbnails/', blank=True, null=True)
+    thumbnail = models.ImageField(upload_to='projects/images/', blank=True, null=True)
     github_url = models.URLField(blank=True)
     live_url = models.URLField(blank=True)
     status = models.CharField(max_length=20, choices=STATUS_CHOICES, default='completed')
